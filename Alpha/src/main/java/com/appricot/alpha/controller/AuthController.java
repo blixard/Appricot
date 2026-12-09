@@ -1,5 +1,6 @@
 package com.appricot.alpha.controller;
 
+import com.appricot.alpha.flow.model.LoginRequest;
 import com.appricot.alpha.flow.model.User;
 import com.appricot.alpha.flow.service.UserAuthenticationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,5 +24,16 @@ public class AuthController {
     @GetMapping("/getUser")
     public ResponseEntity<User> getUser(@RequestParam String username) {
         return ResponseEntity.ok(userAuthenticationService.getUser(username));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<User> login(@RequestBody LoginRequest loginRequest) {
+        boolean isAuthenticated = userAuthenticationService.authenticateUser(loginRequest.getUsername(), loginRequest.getPassword());
+        if (isAuthenticated) {
+            User user = userAuthenticationService.getUser(loginRequest.getUsername());
+            return ResponseEntity.ok(user);
+        } else {
+            return ResponseEntity.status(401).build(); // Unauthorized
+        }
     }
 }
