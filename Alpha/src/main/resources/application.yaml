@@ -1,3 +1,16 @@
 appricot:
   alpha:
     test: Test Value
+
+spring:
+  application:
+    name: Alpha
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/alpha}
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
